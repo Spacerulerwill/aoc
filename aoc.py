@@ -1,12 +1,13 @@
+import argparse
+import importlib
 import os
 import time
-import argparse
-import requests
 from contextlib import suppress
-from typing import Literal
-from dotenv import load_dotenv
 from datetime import datetime
-import importlib
+from typing import Literal
+
+import requests
+from dotenv import load_dotenv
 
 PUZZLE_LOCATION = "puzzles"
 
@@ -66,7 +67,7 @@ def run_puzzle(year: int, day: int, part: int, aoc_session_cookie: str) -> None:
         input = f.read()
     module = importlib.import_module(f"puzzles.Y{year}.D{day}.p{part}")
 
-    puzzle = getattr(module, "puzzle")
+    puzzle = module.puzzle
     print(f"Running Advent of Code {year}, day {day}, part {part}")
     start = time.perf_counter()
     result = puzzle(input)
@@ -158,7 +159,7 @@ def run_driver() -> None:
         for part in parts:
             try:
                 run_puzzle(year, day, part, aoc_session_cookie)
-            except (ModuleNotFoundError, FileNotFoundError):
+            except ModuleNotFoundError, FileNotFoundError:
                 print(
                     f"Puzzle {year}/{day} part {part} not found - to create, run python aoc.py init {year} {day} {part}"
                 )

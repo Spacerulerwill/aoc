@@ -24,14 +24,11 @@ def puzzle(input: str) -> Any:
                 count = int(cube_split[0])
                 match color:
                     case "red":
-                        if count > max_red:
-                            max_red = count
+                        max_red = max(max_red, count)
                     case "blue":
-                        if count > max_blue:
-                            max_blue = count
+                        max_blue = max(max_blue, count)
                     case "green":
-                        if count > max_green:
-                            max_green = count
+                        max_green = max(max_green, count)
 
         sum_of_powers += max_blue * max_green * max_red
     return sum_of_powers

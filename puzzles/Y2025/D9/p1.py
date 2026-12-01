@@ -1,5 +1,5 @@
-from typing import Any
 from itertools import combinations
+from typing import Any
 
 
 def puzzle(input: str) -> Any:

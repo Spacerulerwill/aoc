@@ -6,6 +6,5 @@ def puzzle(input: str) -> Any:
     highest = 0
     for group in groupedCalories:
         total = sum(int(calorie) for calorie in group.split("\n"))
-        if total > highest:
-            highest = total
+        highest = max(highest, total)
     return highest

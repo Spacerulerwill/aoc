@@ -1,4 +1,5 @@
 from typing import Any
+
 from .blink import blink_stones
 
 

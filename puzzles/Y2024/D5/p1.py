@@ -1,5 +1,5 @@
-from typing import Any
 from collections import defaultdict
+from typing import Any
 
 
 def puzzle(input: str) -> Any:

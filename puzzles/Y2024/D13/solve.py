@@ -1,5 +1,4 @@
 import re
-from typing import Optional
 from dataclasses import dataclass
 
 
@@ -30,7 +29,7 @@ Prize: X=(\d+), Y=(\d+)""",
     return games
 
 
-def get_tokens_for_win(game: Game) -> Optional[int]:
+def get_tokens_for_win(game: Game) -> int | None:
     ax, ay = game.da
     bx, by = game.db
     target_x, target_y = game.target

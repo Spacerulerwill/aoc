@@ -1,5 +1,5 @@
-from typing import Any
 from collections import deque
+from typing import Any
 
 
 def bfs_grid(

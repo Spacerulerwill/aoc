@@ -1,5 +1,5 @@
-from typing import Any
 from functools import cache
+from typing import Any
 
 
 # how many possible paths are there to the end
