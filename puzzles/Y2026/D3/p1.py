@@ -1,23 +1,27 @@
 from typing import Any
+from itertools import combinations
+import math
 
 
 def puzzle(input: str) -> Any:
     grid = [list(row) for row in input.splitlines()]
-    print(grid)
-    rows = len(grid)
-    cols = len(grid[0])
+    trees = set()
     squares = 0
     for r, row in enumerate(grid):
         for c, col in enumerate(row):
-            # we can't make a square if the we are the very right
-            if c == cols - 1:
-                continue
-            if col == '#':
-                # create the set of trees below 
-                distances_of_below_trees = set(i - r for i in range(r+1, rows) if grid[i][c] == '#')
-                distances_of_right_trees= set(i - c for i in range(c+1, cols) if grid[r][i] == '#')
-                union = distances_of_below_trees.intersection(distances_of_right_trees)
-                for dist in union:
-                    if grid[r+dist][c+dist] == '#':
-                        squares += 1
-    return squares                
+            if col == "#":
+                trees.add((r, c))
+    for tree1, tree2 in combinations(trees, 2):
+        if tree1 == tree2:
+            continue
+        y_equal = tree1[1] == tree2[1]
+        if not y_equal:
+            continue
+        dx = tree1[0] - tree2[0]
+        dy = tree1[1] - tree2[1]
+        distance_between = math.ceil(math.sqrt(dx * dx + dy * dy))
+        tree3 = (tree1[0], tree1[1] + distance_between)
+        tree4 = (tree2[0], tree2[1] + distance_between)
+        if tree3 in trees and tree4 in trees:
+            squares += 1
+    return squares

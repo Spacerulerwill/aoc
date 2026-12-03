@@ -14,9 +14,9 @@ def dist_between(a: str, b: str) -> int:
 def puzzle(input: str) -> Any:
     input = input.strip()
     counter = Counter(input)
-    total = counter['r'] * 6
-    del counter['r']
-    prev = 'r'
+    total = counter["r"] * 6
+    del counter["r"]
+    prev = "r"
     for _ in range(len(counter)):
         next = max(counter.keys(), key=lambda x: dist_between(prev, x))
         total += dist_between(prev, next) + 6 * (counter[next] - 1)

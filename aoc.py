@@ -73,11 +73,9 @@ def run_puzzle(year: int, day: int, part: int, aoc_session_cookie: str) -> None:
     result = puzzle(input)
     end = time.perf_counter()
     elapsed_time = end - start
-    seconds = int(elapsed_time)
-    milliseconds = int((elapsed_time - seconds) * 1000)
 
     print(f"Output:\n{result}")
-    print(f"Executed in {seconds}:{milliseconds:03}")
+    print(f"Executed in {elapsed_time}")
 
 
 def run_driver() -> None:
