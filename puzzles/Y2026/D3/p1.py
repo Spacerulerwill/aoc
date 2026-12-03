@@ -12,8 +12,6 @@ def puzzle(input: str) -> Any:
             if col == "#":
                 trees.add((r, c))
     for tree1, tree2 in combinations(trees, 2):
-        if tree1 == tree2:
-            continue
         y_equal = tree1[1] == tree2[1]
         if not y_equal:
             continue
